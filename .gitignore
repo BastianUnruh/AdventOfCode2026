@@ -1,0 +1,25 @@
+# Private puzzle inputs
+/input/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments (Python and Conda)
+.venv/
+venv/
+env/
+.conda/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
