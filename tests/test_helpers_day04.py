@@ -9,7 +9,7 @@ bcds1 = "???\n?rgb?\ngg???g"
 bcds2 = ""
 def test_get_barcodes():
     assert get_barcodes(bcds1) == ["???", "?rgb?", "gg???g"]
-    assert get_barcodes(bcds2) == [""]
+    assert get_barcodes(bcds2) == []
 
 
 def test_conflict_free_at_pattern_length():
