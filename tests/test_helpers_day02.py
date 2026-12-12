@@ -5,8 +5,16 @@ from helpers.helpers_day02 import (
     path_distance,
     colorRanks,
     find_color_with_largest_distance,
-    rearrange
+    rearrange, prepare_path
 )
+path1 = "rogbyrroo"
+path2 = "rogbyrroo   "
+path3 = ""
+def test_prepare_path():
+    assert prepare_path(path1) == "rrogbyrroo"
+    assert prepare_path(path2) == "rrogbyrroo"
+    assert prepare_path(path3) == "r"
+
 
 def test_calculate_diff():
 
@@ -29,12 +37,14 @@ def test_single_distance():
     assert single_distance("r", "v") == 5
     assert single_distance("v", "r") == 1
 
+# assert rearrange("rorgb") == "rrbgo"
 def test_path_distance():
-    assert path_distance("rv") == 5
-    assert path_distance("rvr") == 6
-    assert path_distance("rvrgg") == 15
-    assert path_distance("") == 0
-    assert path_distance("r") == 0
+    assert path_distance("v", "default") == 5
+    assert path_distance("vr", "default") == 6
+    assert path_distance("vrgg", "default") == 15
+    assert path_distance("", "default") == 0
+    assert path_distance("r", "default") == 6
+    assert path_distance("rorgb", "rearrange") == path_distance("rrbgo", "default")
 
 def test_color_ranks():
     assert colorRanks("r") == {
@@ -86,3 +96,5 @@ def test_rearrange():
     assert rearrange("r") == "r"
     assert rearrange("rr") == "rr"
     assert rearrange("rorgb") == "rrbgo"
+
+

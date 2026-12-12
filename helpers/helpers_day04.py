@@ -6,7 +6,7 @@
 # makes list of barcodes from input dataset (string with \n linebreaks)
 # returns list of string
 def get_barcodes(data: str):
-    barcodes = data.split("\n")
+    barcodes = data.splitlines()
     return barcodes
 
 

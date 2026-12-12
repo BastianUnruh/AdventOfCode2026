@@ -7,7 +7,7 @@ import numpy as np
 # Inner lists are matrix rows
 # Indices of inner lists are matrix columns
 def make_matrix(data: str):
-    data_in_rows = data.split("\n")
+    data_in_rows = data.splitlines()
 
     matrix = []
     for i in range(len(data_in_rows)):

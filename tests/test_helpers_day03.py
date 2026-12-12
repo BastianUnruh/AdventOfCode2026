@@ -14,7 +14,7 @@ str2 = ""
 str3="###\n###\n###"
 def test_make_matrix():
     assert make_matrix(str1) == [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"]]
-    assert make_matrix(str2) == [[]]
+    assert make_matrix(str2) == []
     assert make_matrix(str3) == [["#", "#", "#"], ["#", "#", "#"], ["#", "#", "#"]]
 
 matrTreeFind = [["#", ".", ".",".","."],

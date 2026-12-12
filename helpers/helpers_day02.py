@@ -1,6 +1,9 @@
 # Numerical 'Distances between colors' logic: "r", "o", "y", "g", "b", "v"
 from typing import Literal
 
+def prepare_path(data):
+    prepped_data = "r"+data.strip()
+    return prepped_data
 
 def calculate_diff(first, second):
     # takes integers (should be 0-5)
@@ -47,7 +50,12 @@ def single_distance(start:Literal["r", "o", "y", "g", "b", "v"], end:Literal["r"
     return dist_result
 
 # for each step, calculate the distance, and create total sum
-def path_distance(path):
+def path_distance(data, mode:Literal["default", "rearrange"]):
+    if mode == "default":
+        path = prepare_path(data)
+    elif mode == "rearrange":
+        path = rearrange(prepare_path(data))
+
     sum_dist = 0
     for i in range(len(path)-1):
         start = path[i]
@@ -105,3 +113,4 @@ def rearrange(path):
         newPath = newPath+startingColor
 
     return newPath
+
