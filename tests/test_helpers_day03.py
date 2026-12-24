@@ -315,3 +315,5 @@ def test_day3_correct_file():
     assert day3_correct_file("12345") == False
     assert day3_correct_file("[*4]") == False
     assert day3_correct_file("...\n###\n...") == True
+    assert day3_correct_file("...\n#a#\n...") == False
+    assert day3_correct_file("...\n#..#\n...") == False

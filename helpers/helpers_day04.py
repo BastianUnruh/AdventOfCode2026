@@ -67,6 +67,9 @@ def count_instructions(barcode: str):
         print(f"Faulty barcode: {barcode}")
         return None
 
+# returns the sum of instructions in the input dataset, if treated as separate
+# barcodes (encapsulates part 1 of the puzzle)
+# Takes input dataset (str) and returns int
 def sum_instructions(data: str):
     barcodes = get_barcodes(data)
     sum_ins = 0
@@ -79,17 +82,23 @@ def sum_instructions(data: str):
 # PART 2
 #----------------------------------
 
+# turns input data into 1 long string by removing "\n" (this is what get_barcodes
+# does internally) and fusing the strings in the list back together
 def remove_newlines(data: str):
     barcodes = get_barcodes(data)
     long_barcode = "".join([x for x in barcodes])
     return long_barcode
 
-
+# sums up the instructions in the data if they are treated as one long barcode
+# takes input data, returns int
+# encapsulates part 2 of the puzzle
 def instructions_in_long_barcode(data):
     long_barcode = remove_newlines(data)
     instruction_count = count_instructions(long_barcode)
     return instruction_count
 
+# checks whether the input data file is appropriate for the puzzle:
+# File with multiple lines, containing only the characters roygbv?
 def day4_correct_file(data: str):
     data_list = data.splitlines()
     if (not data_list) or (len(data_list) == 1):
@@ -97,7 +106,7 @@ def day4_correct_file(data: str):
 
     count_correct = 0
     for i in range(len(data_list)):
-        if all(c in "roygbv?" for c in data_list[0]):
+        if all(c in "roygbv?" for c in data_list[i]):
             count_correct += 1
         else:
             continue

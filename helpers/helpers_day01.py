@@ -1,5 +1,9 @@
 from typing import Literal
 
+# makes a dictionary from the input data, with the key being the ID,
+# and the value being its count.
+# Then, sorts the dictionary from least to most common ID.
+# Takes str, returns dictionary
 def make_sorted_count_dict_from_data(data: str):
     if data != "":
         data_list = data.splitlines()
@@ -19,6 +23,11 @@ def make_sorted_count_dict_from_data(data: str):
     else:
         return {}
 
+# multiplies either the 3 least common, or the 3 most common, IDs
+# in a dictionary containing the ID as key and the count as value.
+# Mode can be set with literal "least" or "most"
+# Takes a dictionary and literal
+# Returns the result of the multiplication (int)
 def multiply_three(count_dict, mode:Literal["least", "most"]):
     if mode == "most":
         #Multiply 3 most common IDs
@@ -39,6 +48,9 @@ def multiply_three(count_dict, mode:Literal["least", "most"]):
             mul_smallest = n * mul_smallest
         return mul_smallest
 
+# takes the input data and literal "most" or "least". Returns the solution of
+# the entire puzzle ("most" is the mode for part 1, meaning the 3 most common
+# IDs are multiplied)
 def solve_multiplication(data, mode:Literal["least", "most"]):
     count_d = make_sorted_count_dict_from_data(data)
     if mode == "least":
@@ -48,6 +60,8 @@ def solve_multiplication(data, mode:Literal["least", "most"]):
 
     return res
 
+# checks whether the input data file is appropriate for the puzzle:
+# Each line containing an integer
 def day1_correct_file(data: str):
     data_list = data.splitlines()
     if not data_list:

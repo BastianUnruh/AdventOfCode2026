@@ -1,8 +1,11 @@
 import streamlit as st
 import base64
+from pathlib import Path
+
+ASSETS = Path(__file__).resolve().parent.parent / "assets"
 
 
-with open("assets/wood.webp", "rb") as f:
+with open(ASSETS / "wood.webp", "rb") as f:
     img = base64.b64encode(f.read()).decode()
 
 st.markdown(f"""
@@ -23,7 +26,7 @@ st.markdown(f"""
 </style>
 """, unsafe_allow_html=True)
 
-st.image("assets/banner_home.png", width="stretch")
+st.image(ASSETS / "banner_home.png", width="stretch")
 
 st.subheader("About this Project")
 st.markdown("AdventOfCode is a popular coding advent calendar. \nIts 12 puzzles consist of 2 parts each, and get increasingly harder as the days progress. \nThis project contains my solutions to Day 1 - 5.")

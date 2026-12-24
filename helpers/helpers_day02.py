@@ -1,10 +1,13 @@
 # Numerical 'Distances between colors' logic: "r", "o", "y", "g", "b", "v"
 from typing import Literal
 
+#prepares the path from input data. Since it has to start from red,
+# a "r" is added at the start.
 def prepare_path(data):
     prepped_data = "r"+data.strip()
     return prepped_data
 
+# calculates the difference between 2 integers
 def calculate_diff(first, second):
     # takes integers (should be 0-5)
 
@@ -66,6 +69,8 @@ def path_distance(data, mode:Literal["default", "rearrange"]):
         sum_dist = sum_dist + singleDist
     return sum_dist
 
+# returns a dictionary with keys 1-6, representing distances of current
+# color to other colors, and the corresponding color to that rank.
 def colorRanks(color:Literal["r", "o", "y", "g", "b", "v"]):
     colors = ["r", "o", "y", "g", "b", "v"]
     colorRankKeys = []
@@ -94,7 +99,7 @@ def find_color_with_largest_distance(dict, color:Literal["r", "o", "y", "g", "b"
     return None
 
 
-#rearrange
+#rearrange a path to maximum path length under the color distance rules.
 def rearrange(path):
     if path == "":
         return ""
@@ -114,6 +119,8 @@ def rearrange(path):
 
     return newPath
 
+# checks whether the input data file is appropriate for the puzzle:
+# 1 line, containing only the characters r, o, y, g, b and v.
 def day2_correct_file(data: str):
     data_list = data.splitlines()
     if not data_list:
