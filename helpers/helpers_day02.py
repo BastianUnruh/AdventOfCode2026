@@ -114,3 +114,12 @@ def rearrange(path):
 
     return newPath
 
+def day2_correct_file(data: str):
+    data_list = data.splitlines()
+    if not data_list:
+        return False
+
+    if len(data_list) == 1 and (all(c in "roygbv" for c in data_list[0])):
+        return True
+    else:
+        return False

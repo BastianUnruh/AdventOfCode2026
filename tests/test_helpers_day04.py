@@ -1,5 +1,6 @@
 from helpers.helpers_day04 import get_barcodes, \
-    conflict_free_at_pattern_length, count_instructions, sum_instructions, remove_newlines, instructions_in_long_barcode
+    conflict_free_at_pattern_length, count_instructions, sum_instructions, remove_newlines, \
+    instructions_in_long_barcode, day4_correct_file
 
 #----------------------------------
 # PART 1
@@ -60,3 +61,12 @@ def test_instructions_in_long_barcode():
     assert instructions_in_long_barcode("") == 0
     assert instructions_in_long_barcode("???????\n???????\n???????\n???????\n???????\n???????\n?????") == 1
     assert instructions_in_long_barcode("???????\n??r?rb?\nb?b???b\nrb?????\n???????\n???????\n?????") == 2
+
+def test_day4_correct_file():
+    assert day4_correct_file("rogrrogbrrvog") == False
+    assert day4_correct_file("rogrrog\nbrrvog") == True
+    assert day4_correct_file("rogrrog\nbr??vog") == True
+    assert day4_correct_file("") == False
+    assert day4_correct_file("12345") == False
+    assert day4_correct_file("[*4]") == False
+    assert day4_correct_file("...\n###\n...") == False

@@ -89,3 +89,17 @@ def instructions_in_long_barcode(data):
     long_barcode = remove_newlines(data)
     instruction_count = count_instructions(long_barcode)
     return instruction_count
+
+def day4_correct_file(data: str):
+    data_list = data.splitlines()
+    if (not data_list) or (len(data_list) == 1):
+        return False
+
+    count_correct = 0
+    for i in range(len(data_list)):
+        if all(c in "roygbv?" for c in data_list[0]):
+            count_correct += 1
+        else:
+            continue
+
+    return count_correct == len(data_list)

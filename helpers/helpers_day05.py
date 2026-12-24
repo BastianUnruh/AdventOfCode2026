@@ -160,7 +160,20 @@ def create_children_4dig(node, buttons, visited: set):
 
     return
 
+def day5_correct_file(data: str):
+    data_list = data.split(" ")
+    if not data_list:
+        return False
 
+    count_correct = 0
+    for i in range(len(data_list)):
+        s = data_list[i]
+        if all(c in "[]1234567890*/->octbksp" for c in s) and ("[" in s) and ("]" in s):
+            count_correct += 1
+        else:
+            continue
+
+    return count_correct == len(data_list)
 
 
 

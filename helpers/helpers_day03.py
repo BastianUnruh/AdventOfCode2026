@@ -521,3 +521,17 @@ def count_all_squares(data):
     count_rot = len(square_list)
     sum_squares = normal_squares + count_rot
     return sum_squares
+
+def day3_correct_file(data: str):
+    data_list = data.splitlines()
+    if not data_list:
+        return False
+
+    count_correct = 0
+    for i in range(len(data_list)):
+        if all(c in ".#" for c in data_list[0]):
+            count_correct += 1
+        else:
+            continue
+
+    return count_correct == len(data_list)
