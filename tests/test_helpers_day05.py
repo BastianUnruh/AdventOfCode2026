@@ -113,6 +113,7 @@ def test_create_children_4dig():
     assert test_node6.height == 4
     assert test_node7.height == 0
 
+button_lst7 = "[9] [*9] [/0] [1->9] [oct] [bksp]"
 def test_day5_correct_file():
     assert day5_correct_file("rogrrogbrrvog") == False
     assert day5_correct_file("rogrrog\nbrrvog") == False
@@ -122,6 +123,7 @@ def test_day5_correct_file():
     assert day5_correct_file("[*4]") == True
     assert day5_correct_file(button_lst5) == True
     assert day5_correct_file("...\n###\n...") == False
+    assert day5_correct_file(button_lst7) == False
 
 
 

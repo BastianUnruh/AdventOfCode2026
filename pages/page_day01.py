@@ -1,8 +1,11 @@
 import streamlit as st
 from helpers.helpers_day01 import solve_multiplication, day1_correct_file
 import base64
+from pathlib import Path
 
-with open("assets/wood.webp", "rb") as f:
+ASSETS = Path(__file__).resolve().parent.parent / "assets"
+
+with open(ASSETS / "wood.webp", "rb") as f:
     img = base64.b64encode(f.read()).decode()
 
 st.markdown(f"""
@@ -25,7 +28,7 @@ st.markdown(f"""
 
 st.page_link("pages/home.py", label="← Back to Home")
 
-st.image("assets/banner_day1.png", width="stretch")
+st.image(ASSETS / "banner_day1.png", width="stretch")
 st.markdown("In this puzzle, the user is given a list of IDs. \nIn Part 1, they have to multiply the 3 most common IDs in the list. \nIn Part 2, they have to multiply the 3 least common ones.")
 st.markdown("Upload your puzzle input below.")
 
@@ -35,7 +38,12 @@ uploaded_file = st.file_uploader(
 )
 
 if uploaded_file is not None:
-    data = uploaded_file.getvalue().decode("utf-8")
+
+    try:
+        data = uploaded_file.getvalue().decode("utf-8-sig").strip()
+    except UnicodeDecodeError:
+        st.error("Please upload a UTF-8 encoded file.")
+        st.stop()
 
     if day1_correct_file(data):
 

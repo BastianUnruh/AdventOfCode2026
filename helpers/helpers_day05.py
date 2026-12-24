@@ -160,9 +160,12 @@ def create_children_4dig(node, buttons, visited: set):
 
     return
 
+# checks whether the input data file is appropriate for the puzzle:
+# 1 line, containing characters "[]1234567890*/->octbksp",
+# and each space-separated substring contains "[" and "]"
 def day5_correct_file(data: str):
     data_list = data.split(" ")
-    if not data_list:
+    if (not data_list) or ("[/0]" in data_list):
         return False
 
     count_correct = 0

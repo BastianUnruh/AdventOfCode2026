@@ -1,6 +1,3 @@
-import numpy as np
-
-
 # takes string input of rectangular character grid with line breaks
 # turns it into a matrix (list of lists) where:
 # Outer list represents entire matrix
@@ -64,6 +61,9 @@ def find_trees_in_both_dirs(matrix, tree: tuple):
 
     return vertical_trees, horizontal_trees
 
+# checks whether a tuple is a tree by checking whether the grid contains '#'
+# at that position
+# Returns Boolean
 def is_tree(prop_tree: tuple, matrix):
     x = prop_tree[0]
     y = prop_tree[1]
@@ -75,6 +75,9 @@ def is_tree(prop_tree: tuple, matrix):
     else:
         return False
 
+# checks whether 3 trees form a valid square by
+# checking square sizes and checking whether the missing tree position is a tree
+# Returns boolean
 def is_square(matrix, vert: tuple, hor: tuple, ref_tree: tuple):
     tree_to_check_x = hor[0]
     tree_to_check_y = vert[1]
@@ -84,6 +87,7 @@ def is_square(matrix, vert: tuple, hor: tuple, ref_tree: tuple):
     else:
         return False
 
+# returns all (non-rotated) squares per tree.
 def return_squares_per_tree(matrix, tree: tuple):
     verts, hors = find_trees_in_both_dirs(matrix, tree)
     squares = []
@@ -125,6 +129,8 @@ def check_square_identical(tuple_set1: set, tuple_set2: set):
     else:
         return False
 
+# checks whether a square is different from all squares in a list of squares
+# returns Boolean
 def all_different(square, squarelist):
     all = len(squarelist)
     counter = 0
@@ -138,7 +144,8 @@ def all_different(square, squarelist):
     return all_diff
 
 
-
+# counts all non-rotated squares in the input data (encapsulates part 1 of puzzle)
+# returns the number (int)
 def square_count(data):
     matrix = make_matrix(data)
     trees = find_trees_in_matrix(matrix)
@@ -522,6 +529,8 @@ def count_all_squares(data):
     sum_squares = normal_squares + count_rot
     return sum_squares
 
+# checks whether the input data file is appropriate for the puzzle:
+# Grid with all rows being the same length, and containing only '.' and '#'.
 def day3_correct_file(data: str):
     data_list = data.splitlines()
     if not data_list:
@@ -529,7 +538,7 @@ def day3_correct_file(data: str):
 
     count_correct = 0
     for i in range(len(data_list)):
-        if all(c in ".#" for c in data_list[0]):
+        if (all(c in ".#" for c in data_list[i])) and (len(data_list[i]) == len(data_list[0])):
             count_correct += 1
         else:
             continue

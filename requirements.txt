@@ -1,0 +1,2 @@
+streamlit==1.68.0
+anytree==2.13.0
