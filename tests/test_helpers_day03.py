@@ -2,7 +2,7 @@ from helpers.helpers_day03 import check_square_identical, make_matrix, find_tree
     find_trees_in_matrix, is_tree, return_squares_per_tree, all_different, square_count, same_x_level, same_y_level, \
     is_higher_left, higher_lower, left_right, get_higher_left, get_higher_right, predict_missing_90deg_coords_hor, \
     predict_missing_90deg_coords_vert, get_ninety_degree_square, predict_missing_coords_higher_left, \
-    predict_missing_coords_higher_right, get_rotated_squares, count_all_squares
+    predict_missing_coords_higher_right, get_rotated_squares, count_all_squares, day3_correct_file
 
 #--------------------------------------------
 #PART 1
@@ -306,3 +306,12 @@ def test_count_all_squares():
     assert count_all_squares(tsq6) == 6
     assert count_all_squares(tsq7) == 5
     assert count_all_squares(tsq8) == 196
+
+def test_day3_correct_file():
+    assert day3_correct_file("rogrrogbrrvog") == False
+    assert day3_correct_file("rogrrog\nbrrvog") == False
+    assert day3_correct_file("rogrrog\nbr??vog") == False
+    assert day3_correct_file("") == False
+    assert day3_correct_file("12345") == False
+    assert day3_correct_file("[*4]") == False
+    assert day3_correct_file("...\n###\n...") == True

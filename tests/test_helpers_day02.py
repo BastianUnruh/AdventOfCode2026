@@ -5,7 +5,7 @@ from helpers.helpers_day02 import (
     path_distance,
     colorRanks,
     find_color_with_largest_distance,
-    rearrange, prepare_path
+    rearrange, prepare_path, day2_correct_file
 )
 path1 = "rogbyrroo"
 path2 = "rogbyrroo   "
@@ -96,5 +96,15 @@ def test_rearrange():
     assert rearrange("r") == "r"
     assert rearrange("rr") == "rr"
     assert rearrange("rorgb") == "rrbgo"
+
+def test_day2_correct_file():
+    assert day2_correct_file("rogrrogbrrvog") == True
+    assert day2_correct_file("rogrrog\nbrrvog") == False
+    assert day2_correct_file("rogrrog\nbr??vog") == False
+    assert day2_correct_file("") == False
+    assert day2_correct_file("12345") == False
+    assert day2_correct_file("[*4]") == False
+    assert day2_correct_file("...\n###\n...") == False
+
 
 

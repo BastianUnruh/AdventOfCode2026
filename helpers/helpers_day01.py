@@ -2,7 +2,7 @@ from typing import Literal
 
 def make_sorted_count_dict_from_data(data: str):
     if data != "":
-        data_list = data.split("\n")
+        data_list = data.splitlines()
         data_list = [int(n) for n in data_list]
 
         # Count instances of IDs in dictionary
@@ -47,3 +47,17 @@ def solve_multiplication(data, mode:Literal["least", "most"]):
         res = multiply_three(count_d, "most")
 
     return res
+
+def day1_correct_file(data: str):
+    data_list = data.splitlines()
+    if not data_list:
+        return False
+
+    count_correct = 0
+    for i in range(len(data_list)):
+        if data_list[i].isdigit():
+            count_correct += 1
+        else:
+            continue
+    return count_correct == len(data_list)
+

@@ -1,5 +1,6 @@
 import pytest
-from helpers.helpers_day01 import multiply_three, make_sorted_count_dict_from_data, solve_multiplication
+from helpers.helpers_day01 import multiply_three, make_sorted_count_dict_from_data, solve_multiplication, \
+    day1_correct_file
 
 data1 = ""
 data2 = "56\n76\n56\n56\n76\n1"
@@ -46,3 +47,12 @@ def test_solve_multiplication():
     assert solve_multiplication(test_data, "most") == 186276
     assert solve_multiplication(test_data, "least") == 193050
 
+def test_day1_correct_file():
+    assert day1_correct_file(test_data) == True
+    assert day1_correct_file("rogrrogbrrvog") == False
+    assert day1_correct_file("rogrrog\nbrrvog") == False
+    assert day1_correct_file("rogrrog\nbr??vog") == False
+    assert day1_correct_file("") == False
+    assert day1_correct_file("12345") == True
+    assert day1_correct_file("[*4]") == False
+    assert day1_correct_file("...\n###\n...") == False
