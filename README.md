@@ -4,14 +4,25 @@ This application opens a Streamlit page, hosted locally on the user's computer.
 It solves the first 5 puzzles of this year's AdventOfCode once the user uploads their puzzle input data.
 Each puzzle can be solved separately by navigating to that day's page. 
 
+## Puzzle Solving Approach
+Day 1: Identified the most and least common IDs by using a sorted count dictionary.
+
+Day 2: Index-based distance calculation between colors, and dictionary-based discovery of which color is farthest away from any given color, in order to rearrange the path. Always moved to the farthest color still available. 
+
+Day 3: Part 1 was solved by searching for trees in the vertical and horizontal direction of the reference tree, and checking whether there is also a tree at the remaining 4th position. For part 2, rotated squares were found based on pairs of trees, their relationship to each other on the grid, and the predicted position of the other 2 trees under that geometry.
+
+Day 4: For increasing pattern lengths, it was checked whether the barcode is conflict-free at that pattern length, i.e. if for all positions at the same i % pattern_length, the (non-?) characters are the same.
+
+Day 5: A tree with a root (value 0) was created. For Part 1, 3 generations of children were created, whose values were calculated based on the button rules. For part 2, a breadth-first approach of adding children was used, that only allowed for values with 4 digits or less. Numbers already seen were skipped.
+
 
 ## Expected Input Formats:
 All puzzle inputs need to be UTF-8 encoded .txt files.
 
 Day 1: File containing several lines of numbers, such as:
 ```
-104\
-209\
+104
+209
 3386
 ```
 
@@ -55,13 +66,14 @@ Puzzle Input is not included with this application.
 1) Run this application (Instructions below)
 2) Navigate to your day of choice
 3) Click the file uploader and select your input file on your computer
-4) Click on "Caclulate Solution"
+4) Click on "Calculate Solution"
 5) Wait for your solution (should take a few seconds)
 
 
 ## Requirements for this application
 Python 3.11 or newer\
-Internet access on first start 
+Internet access on first start
+Ubuntu/Debian: also install python3-venv
 
 ## Installation and start
 1) Download the ZIP or clone the repository
@@ -87,6 +99,20 @@ python3 -m venv .venv
 
 The first start takes longer, and Ctrl+C stops the app
 
+## Running the Tests
+
+Mac/Linux: 
+```
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m pytest
+```
+
+Windows:
+```
+.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.venv\Scripts\python.exe -m pytest
+```
+
 ## Troubleshooting: 
 1) Python not found: Install Python 3 (Version 3.11 or newer) on your computer first. 
 2) "Incorrect file for this puzzle": Wrong file selected, or file content incorrectly formatted. Try copying it from adventofcode.com again, and read the format requirements above.
@@ -103,18 +129,6 @@ pages: contains files that open each streamlit page, handle file opening, and ca
 
 tests: contains test files
 
-
-## Running the Tests
-Run
-```
-pip install -r requirements-dev.txt
-```
-
-followed by:
-
-```
-python -m pytest
-```
 
 ## Disclaimer
 
